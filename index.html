@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gilbert Plumbing Inc</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red: #b91c1c;
+  --red2: #dc2626;
+  --red3: #ef4444;
+  --dark: #111827;
+  --dark2: #1f2937;
+  --dark3: #374151;
+  --white: #ffffff;
+  --offwhite: #f9fafb;
+  --cream: #f3f4f6;
+  --muted: #6b7280;
+  --border: rgba(185,28,28,0.15);
+  --border2: rgba(255,255,255,0.08);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: var(--offwhite);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 3rem; height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(17,24,39,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border2);
+}
+.nav-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem; font-weight: 900;
+  color: var(--white); letter-spacing: -0.01em;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo-icon {
+  width: 34px; height: 34px; border-radius: 6px;
+  background: var(--red); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 900;
+  color: white; font-family: 'Montserrat', sans-serif;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: rgba(255,255,255,0.5);
+  font-size: 0.85rem; font-weight: 500; transition: color 0.2s;
+  letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--red) !important; color: white !important;
+  padding: 9px 22px !important; border-radius: 5px !important;
+  font-weight: 600 !important;
+}
+.nav-cta:hover { background: var(--red2) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: var(--dark);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 80px 3rem 4rem;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(185,28,28,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(185,28,28,0.06) 0%, transparent 50%);
+}
+.hero-pattern {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.hero-content {
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1.1fr 1fr;
+  gap: 4rem; align-items: center; position: relative; z-index: 1;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--red3); margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-tag::before { content: ''; width: 28px; height: 2px; background: var(--red); display: block; }
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 900; line-height: 1.05;
+  letter-spacing: -0.03em; color: var(--white);
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero h1 span { color: var(--red3); }
+.hero-sub {
+  font-size: 1rem; color: rgba(255,255,255,0.5);
+  font-weight: 300; line-height: 1.85;
+  margin-bottom: 2.5rem; max-width: 440px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.btn-red {
+  background: var(--red); color: white;
+  padding: 14px 32px; border-radius: 5px;
+  text-decoration: none; font-weight: 700;
+  font-size: 0.9rem; letter-spacing: 0.03em;
+  transition: all 0.2s; display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+}
+.btn-red:hover { background: var(--red2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(185,28,28,0.35); }
+.btn-outline {
+  border: 1px solid rgba(255,255,255,0.15); color: white;
+  padding: 14px 32px; border-radius: 5px;
+  text-decoration: none; font-weight: 500; font-size: 0.9rem;
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover { border-color: var(--red3); color: var(--red3); }
+.hero-stats {
+  display: flex; gap: 2.5rem; margin-top: 3rem;
+  padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.08);
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.stat-n {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem; font-weight: 900; color: var(--red3); line-height: 1;
+}
+.stat-l { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 6px; }
+
+/* Hero Right Card */
+.hero-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(185,28,28,0.2);
+  border-radius: 12px; padding: 2.5rem;
+  position: relative; overflow: hidden;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--red2), var(--red3));
+}
+.emergency-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(185,28,28,0.15); border: 1px solid rgba(185,28,28,0.3);
+  padding: 5px 12px; border-radius: 4px;
+  font-size: 0.7rem; font-weight: 700;
+  color: var(--red3); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+  font-family: 'Montserrat', sans-serif;
+}
+.pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red3); animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.4)} }
+.hero-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.3rem; font-weight: 900; color: var(--white);
+  margin-bottom: 0.5rem; letter-spacing: -0.02em;
+}
+.hero-card > p { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; font-weight: 300; }
+.card-phone {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.9rem; font-weight: 900; color: var(--red3);
+  display: block; text-decoration: none; margin-bottom: 1.5rem;
+  letter-spacing: -0.02em; transition: color 0.2s;
+}
+.card-phone:hover { color: var(--white); }
+.card-hours { margin-bottom: 1.75rem; }
+.hours-title { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.3); font-weight: 700; margin-bottom: 0.75rem; font-family: 'Montserrat', sans-serif; }
+.hours-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.8rem; }
+.hours-day { color: rgba(255,255,255,0.45); font-weight: 300; }
+.hours-time { color: var(--red3); font-weight: 600; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; }
+.card-features { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.card-feature {
+  font-size: 0.78rem; color: rgba(255,255,255,0.5);
+  display: flex; align-items: center; gap: 6px; font-weight: 300;
+}
+.card-feature::before { content: '✓'; color: var(--red3); font-weight: 700; font-family: 'Montserrat', sans-serif; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTIONS */
+section { padding: 6rem 3rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--red);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+.section-label::before { content: ''; width: 24px; height: 2px; background: var(--red); display: block; }
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 900; letter-spacing: -0.03em;
+  line-height: 1.1; color: var(--dark); margin-bottom: 1rem;
+}
+.section-sub { color: var(--muted); font-size: 1rem; max-width: 480px; line-height: 1.85; font-weight: 300; }
+
+/* SERVICES */
+#services { background: var(--white); }
+.services-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; gap: 2rem; flex-wrap: wrap; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.service-card {
+  background: var(--offwhite); border: 1px solid var(--cream);
+  border-radius: 10px; padding: 2rem; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.service-card::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; width: 3px; height: 100%;
+  background: linear-gradient(180deg, var(--red), var(--red2));
+  transform: scaleY(0); transform-origin: top; transition: transform 0.3s;
+}
+.service-card:hover { border-color: rgba(185,28,28,0.2); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(185,28,28,0.08); }
+.service-card:hover::after { transform: scaleY(1); }
+.svc-icon {
+  width: 50px; height: 50px; border-radius: 10px;
+  background: rgba(185,28,28,0.08); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 1.5rem;
+}
+.service-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem; font-weight: 700;
+  color: var(--dark); margin-bottom: 0.75rem;
+}
+.service-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
+
+/* WHY */
+#why { background: var(--dark); }
+#why .section-title { color: var(--white); }
+#why .section-sub { color: rgba(255,255,255,0.4); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; overflow: hidden; margin-top: 3rem;
+}
+.why-card { background: var(--dark2); padding: 2.5rem 2rem; transition: background 0.3s; }
+.why-card:hover { background: var(--dark3); }
+.why-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem; font-weight: 900;
+  color: var(--red3); line-height: 1; margin-bottom: 0.5rem;
+}
+.why-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; font-family: 'Montserrat', sans-serif; }
+.why-card p { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.7; font-weight: 300; }
+
+/* REVIEWS */
+#reviews { background: var(--offwhite); }
+.reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.review-card {
+  background: var(--white); border: 1px solid var(--cream);
+  border-radius: 10px; padding: 2rem; transition: all 0.3s;
+}
+.review-card:hover { box-shadow: 0 8px 32px rgba(185,28,28,0.06); transform: translateY(-2px); }
+.review-stars { color: #f59e0b; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+.review-text { font-size: 0.875rem; color: var(--muted); line-height: 1.8; font-weight: 300; margin-bottom: 1.5rem; font-style: italic; }
+.review-author { display: flex; align-items: center; gap: 10px; }
+.review-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--red); display: flex; align-items: center;
+  justify-content: center; font-size: 0.8rem; font-weight: 700;
+  color: white; font-family: 'Montserrat', sans-serif; flex-shrink: 0;
+}
+.review-name-text { font-size: 0.85rem; font-weight: 700; color: var(--dark); font-family: 'Montserrat', sans-serif; }
+.review-date { font-size: 0.75rem; color: var(--muted); }
+.review-badge { font-size: 0.7rem; color: var(--muted); font-style: italic; }
+
+/* CONTACT */
+#contact { background: var(--white); }
+.contact-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start; }
+.contact-left p { color: var(--muted); font-weight: 300; line-height: 1.85; margin-bottom: 2.5rem; }
+.contact-item { display: flex; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--cream); }
+.contact-icon {
+  width: 42px; height: 42px; border-radius: 8px;
+  background: rgba(185,28,28,0.08); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+}
+.contact-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; margin-bottom: 2px; font-family: 'Montserrat', sans-serif; }
+.contact-val { font-size: 0.95rem; color: var(--dark); font-weight: 600; font-family: 'Montserrat', sans-serif; }
+.contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; font-family: 'Montserrat', sans-serif; }
+.form-group input, .form-group textarea, .form-group select {
+  background: var(--offwhite); border: 1px solid var(--cream);
+  border-radius: 6px; padding: 12px 14px; color: var(--dark);
+  font-family: 'Open Sans', sans-serif; font-size: 0.9rem;
+  font-weight: 300; transition: border-color 0.2s; outline: none;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--red2); background: var(--white); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  background: var(--red); color: white; border: none;
+  padding: 14px 28px; border-radius: 6px;
+  font-family: 'Montserrat', sans-serif; font-size: 0.85rem;
+  font-weight: 700; cursor: pointer; transition: all 0.2s;
+  align-self: flex-start; letter-spacing: 0.03em;
+}
+.form-submit:hover { background: var(--red2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(185,28,28,0.3); }
+.form-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* FOOTER */
+footer {
+  background: var(--dark); padding: 2.5rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem; font-weight: 900; color: var(--white);
+  display: flex; align-items: center; gap: 10px;
+}
+.footer-icon {
+  width: 28px; height: 28px; border-radius: 5px;
+  background: var(--red); display: flex; align-items: center;
+  justify-content: center; font-size: 0.8rem;
+}
+footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .hero { padding: 80px 1.5rem 3rem; }
+  .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  .why-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">G</div>
+    Gilbert Plumbing Inc
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Call Now</a></li>
+  </ul>
+</nav>
+
+<section style="padding:0;">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-tag">Hawthorne's Trusted Plumber Since Day One</div>
+        <h1>Reliable Plumbing <span>You Can Count On</span></h1>
+        <p class="hero-sub">Gilbert Plumbing Inc has been serving Hawthorne and surrounding communities with professional, affordable plumbing services. Licensed, insured, and ready to help.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-red">Get a Free Quote</a>
+          <a href="tel:3106765397" class="btn-outline">📞 (310) 676-5397</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-n">20+</div>
+            <div class="stat-l">Years in Business</div>
+          </div>
+          <div>
+            <div class="stat-n">$0</div>
+            <div class="stat-l">Free Estimates</div>
+          </div>
+          <div>
+            <div class="stat-n">100%</div>
+            <div class="stat-l">Work Guaranteed</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="emergency-badge"><div class="pulse-dot"></div> Available for Urgent Calls</div>
+          <h3>Need a Plumber Today?</h3>
+          <p>Call us directly for fast scheduling — we respond quickly and show up when we say we will.</p>
+          <a href="tel:3106765397" class="card-phone">(310) 676-5397</a>
+          <div class="card-hours">
+            <div class="hours-title">Business Hours</div>
+            <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">Open · Closes 8 PM</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">Open · Closes 8 PM</span></div>
+            <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Call for Availability</span></div>
+          </div>
+          <div class="card-features">
+            <div class="card-feature">Leak Repairs</div>
+            <div class="card-feature">Drain Cleaning</div>
+            <div class="card-feature">Sewer Camera</div>
+            <div class="card-feature">Slab Leaks</div>
+            <div class="card-feature">Water Heaters</div>
+            <div class="card-feature">Licensed & Insured</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="services-top">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Complete Plumbing Services</h2>
+      </div>
+      <p class="section-sub">From routine maintenance to complex repairs — Gilbert Plumbing handles it all with professional workmanship and guaranteed results.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="svc-icon">💧</div>
+        <h3>Leak Detection & Repair</h3>
+        <p>Fast leak detection and reliable repairs for pipes, fixtures, and fittings throughout your home. We stop leaks before they cause costly water damage.</p>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🚿</div>
+        <h3>Drain Cleaning</h3>
+        <p>Clogged or slow drains cleared quickly and completely. We use professional equipment to handle everything from simple clogs to main line blockages.</p>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">📷</div>
+        <h3>Sewer Camera Inspection</h3>
+        <p>We use camera technology to accurately diagnose sewer line issues including root intrusion, cracks, and blockages — so you know exactly what needs fixing.</p>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🏠</div>
+        <h3>Slab Leak Detection</h3>
+        <p>Slab leaks are serious and need fast attention. We locate and repair slab leaks accurately to protect your foundation and prevent further damage.</p>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🔥</div>
+        <h3>Water Heater Services</h3>
+        <p>Installation, repair, and replacement of water heaters including tankless systems. We get your hot water back fast with minimal disruption.</p>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🔧</div>
+        <h3>General Plumbing Repairs</h3>
+        <p>Toilets, faucets, garbage disposals, pipe replacements — we handle all plumbing repairs for residential and commercial properties with quality guaranteed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title" style="color:var(--white);">The Gilbert Plumbing Difference</h2>
+    <p class="section-sub">Over 20 years of serving Hawthorne — built on trust, quality work, and prices that are always fair.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">20+</div>
+        <h3>Years Experience</h3>
+        <p>Two decades of plumbing expertise serving Hawthorne and surrounding communities with consistent quality.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">✓</div>
+        <h3>Guaranteed Work</h3>
+        <p>We stand behind everything we do. Every job is backed by our workmanship guarantee — we don't leave until it's right.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">$0</div>
+        <h3>Free Estimates</h3>
+        <p>No surprises. We provide clear, upfront estimates before any work begins so you always know what to expect.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">📞</div>
+        <h3>Fast Response</h3>
+        <p>We respond quickly, schedule flexibly, and show up on time. Prompt, professional service every single call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="section-label">What Customers Say</div>
+    <h2 class="section-title">Trusted by Hawthorne Homeowners</h2>
+    <p class="section-sub">Real reviews from real customers who trust Gilbert Plumbing to get the job done right.</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Gilbert Plumbing has been very attentive to our maintenance requests. They are prompt with contacting our tenants and provide flexible scheduling. We receive professional invoices and they always provide us with photos of any work done."</p>
+        <div class="review-author">
+          <div class="review-avatar">CP</div>
+          <div>
+            <div class="review-name-text">Carlos E. Palma</div>
+            <div class="review-date">2 years ago</div>
+            <div class="review-badge">Local Guide</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Jorge Munoz came out with another technician for my mainline sewer backing up. With his experience and camera, Jorge diagnosed the issue with roots in the line. They fixed the problem professionally and explained everything clearly."</p>
+        <div class="review-author">
+          <div class="review-avatar">SW</div>
+          <div>
+            <div class="review-name-text">S.W.</div>
+            <div class="review-date">5 years ago</div>
+            <div class="review-badge">Local Guide</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Request a Free Quote</h2>
+        <p>Fill out the form and we'll get back to you same day. For urgent plumbing issues call us directly — we respond fast.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val">(310) 676-5397</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-val">3860 W 115th St, Hawthorne, CA 90250</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="contact-val">Open Daily · Closes 8 PM</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✅</div>
+          <div>
+            <div class="contact-label">License</div>
+            <div class="contact-val">Licensed & Insured Plumbing Contractor</div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="first_name" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="john@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="(310) 555-0000" required>
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select name="service" required>
+            <option value="">Select a service</option>
+            <option>Leak Detection & Repair</option>
+            <option>Drain Cleaning</option>
+            <option>Sewer Camera Inspection</option>
+            <option>Slab Leak Detection</option>
+            <option>Water Heater Service</option>
+            <option>General Plumbing Repair</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Describe the Issue</label>
+          <textarea name="message" placeholder="Tell us about your plumbing issue..."></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="submitBtn">Send Request →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <div class="footer-icon">🔧</div>
+    Gilbert Plumbing Inc
+  </div>
+  <p>© 2026 Gilbert Plumbing Inc. All rights reserved.</p>
+  <p>Licensed & Insured · Hawthorne, CA</p>
+</footer>
+
+<script>
+  emailjs.init('BSojhlplO2Moz9hiZ');
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    const templateParams = {
+      first_name: this.first_name.value,
+      last_name: this.last_name.value,
+      email: this.email.value,
+      phone: this.phone.value,
+      service: this.service.value,
+      message: this.message.value,
+      to_email: '{{to_email}}'
+    };
+    try {
+      await emailjs.send('service_9n8t0v7', 'template_pm1avp4', templateParams);
+      btn.textContent = 'Request Sent ✓';
+      btn.style.background = '#059669';
+      this.reset();
+      setTimeout(() => {
+        btn.textContent = 'Send Request →';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+    } catch (error) {
+      btn.textContent = 'Error — Try Again';
+      btn.style.background = '#dc2626';
+      btn.disabled = false;
+      setTimeout(() => {
+        btn.textContent = 'Send Request →';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3000);
+    }
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.service-card, .why-card, .review-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
